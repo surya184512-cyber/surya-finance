@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Surya | Finance workspace</title>
+    <link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="logo">
+    <span class="logomark">S</span>
+    <div>Surya<small>FINANCE WORKSPACE</small></div>
+</div>
+<div class="navlabel">WORKSPACE</div>
+<nav>
+    <button class="nav active" data-view="dashboard">
+        <i data-icon="grid"></i>Dashboard</button>
+        <button class="nav" data-view="transactions">
+            <i data-icon="list">
+            </i>Transactions</button>
+            <button class="nav" data-view="budgets">
+                <i data-icon="wallet">
+
+                </i>Budget planner</button>
+            </nav>
+<div class="sidebottom">
+    <div class="avatar">ST</div>
+    <div><b>Surya workspace</b>
+        <small>Local profile</small>
+    </div>
+</div>
+</aside>
+<main>
+<div class="top">
+    <div class="crumb">Workspace <span>/</span>
+         <b id="crumb">Dashboard</b>
+        </div>
+        <div class="local"><span>
+        </span> Local workspace</div>
+    </div>
+<div class="content">
+<div class="heading">
+    <div>
+        <div class="eyebrow">PERSONAL FINANCE</div>
+        <h1 id="title">Dashboard</h1>
+        <p id="subtitle">Your monthly spending at a glance.</p>
+    </div>
+    <button class="primary" id="add">
+        <i data-icon="plus">
+        </i> Add expense</button></div>
+<div class="period">
+    <label for="month">Reporting month</label>
+    <input type="month" id="month">
+</div>
+<section id="overview">
+<div class="metrics">
+<article class="metric">
+    <div class="metrichead">
+        <span>Monthly budget</span>
+        <i data-icon="wallet">
+      </i>
+    </div>
+    <strong id="budgetTotal">
+    </strong>
+    <small>Planned spending limit</small>
+</article>
+<article class="metric">
+    <div class="metrichead">
+        <span>Total spent</span>
+        <i data-icon="receipt">
+        </i>
+    </div>
+    <strong id="spent">
+    </strong>
+    <small id="count">
+    </small>
+</article>
+<article class="metric accent">
+    <div class="metrichead">
+        <span>Available balance</span>
+        <i data-icon="balance">
+     </i>
+    </div>
+    <strong id="remaining">
+    </strong>
+    <div class="progress">
+        <div id="progress">
+        </div>
+    </div>
+    <small id="usage">
+    </small>
+</article>
+</div>
+<div class="charts">
+<article class="panel">
+    <div class="paneltitle">
+        <div>
+            <h2>Spending trend</h2>
+            <p>Daily expenses for the selected month</p>
+        </div>
+    </div>
+    <div id="trend" class="trend">
+    </div>
+</article>
+<article class="panel">
+    <div class="paneltitle">
+        <div>
+            <h2>By category</h2>
+            <p>Share of monthly spending</p>
+        </div>
+    </div>
+    <div class="donutarea">
+        <div id="donut" class="donut">
+            <div><small>Total</small>
+                <b id="donutTotal"></b>
+            </div>
+        </div>
+    </div>
+    <div id="legend" class="legend">
+    </div>
+</article>
+</div>
+</section>
+<section id="transactionPanel" class="panel transactions">
+    <div class="paneltitle">
+        <div>
+        <h2 id="tableTitle">Recent transactions</h2>
+        <p>Expense records for the selected month</p>
+    </div>
+    <button class="secondary" id="export">
+        <i data-icon="download">
+        </i> Export CSV</button>
+    </div>
+<div class="filters">
+    <input id="search" placeholder="Search transactions" aria-label="Search transactions">
+    <select id="filter" aria-label="Filter category">
+
+    </select>
+</div>
+<div class="tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="rows">
+
+        </tbody>
+    </table>
+</div>
+</section>
+<section id="budgetPanel" class="panel" hidden>
+    <div class="paneltitle">
+        <div>
+            <h2>Monthly budget</h2>
+            <p>Set the spending limit for the selected month.</p>
+        </div>
+    
+    </div>
+    <form id="budgetForm">
+        <label>Budget amount (₹)<input id="budget" type="number" min="1" max="10000000" step=".01" required>
+        </label>
+        <button class="primary">Save budget</button>
+    </form>
+    <div id="budgetStatus" role="status">
+
+    </div>
+</section>
+<footer>StudentLedger <span>
+    ·</span> Data stored in this browser</footer>
+</div>
+</main>
+</div>
+<dialog id="editor"><form id="expenseForm">
+    <div class="modalhead">
+        <h2 id="modalTitle">Add expense</h2>
+        <button type="button" id="close" class="iconbutton" aria-label="Close">
+</button>
+    </div>
+    <label>Description<input id="description" required maxlength="80" placeholder="e.g. Campus lunch">
+    </label>
+    <div class="formgrid">
+        <label>Amount (₹)<input id="amount" type="number" min=".01" max="10000000" step=".01" required>
+        </label>
+        <label>Category<select id="category">
+
+        </select>
+    </label>
+</div>
+<label>Date<input id="date" type="date" required>
+</label>
+<div class="modalactions">
+    <button type="button" id="cancel" class="secondary">Cancel</button>
+    <button class="primary" id="saveExpense">Save expense</button>
+</div>
+</form>
+</dialog>
+<div id="toast" role="status">
+</div>
+<script src="app.js">
+
+</script>
+</body>
+</html>
